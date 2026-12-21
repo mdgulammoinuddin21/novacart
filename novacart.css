@@ -1,0 +1,891 @@
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 75px;
+    font-family: 'Inter', sans-serif;
+    background: #f7f8fc;
+    color: #1e293b;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+
+/* =========================
+   2. NAVBAR
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand h1 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo {
+    background: #635bff;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+nav button:first-child {
+    background: #030126;
+    color: white;
+    padding: 12px 40px;
+    border-radius: 10px;
+}
+
+nav button:first-child:hover {
+    background: #06033a;
+}
+
+nav button:last-child {
+    background: rgb(46, 52, 202);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav button:last-child:hover {
+    background: rgb(56, 61, 206);;
+}
+
+nav button span {
+    background: #635bff;
+    color: white;
+    font-size: 12px;
+    padding: 3px 7px;
+    border-radius: 50%;
+    min-width: 20px;
+    text-align: center;
+}
+
+
+/* =========================
+   3. MAIN CONTAINER
+========================= */
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+
+/* =========================
+   4. STATISTICS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   5. TOOLBAR / FILTERS
+========================= */
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #dce1e9;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #334155;
+}
+
+input:focus,
+select:focus {
+    border-color: #635bff;
+}
+
+.toolbar input {
+    flex: 2;
+    min-width: 220px;
+}
+
+.toolbar select {
+    flex: 1;
+    min-width: 130px;
+}
+
+.toolbar button {
+    padding: 12px 20px;
+    background: #eef0ff;
+    color: #5148e5;
+}
+
+
+/* =========================
+   6. PRODUCT GRID
+========================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Product Card */
+.product {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Product Image */
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Category Badge */
+.category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    color: #334155;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Rating Badge */
+.rating-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #fffaf0;
+    color: #a16207;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #fde68a;
+}
+
+
+/* Product Body */
+.product-body {
+    padding: 20px;
+}
+
+.product-brand {
+    color: #635bff !important;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.product-body h3 {
+    font-size: 17px;
+    margin: 10px 0 25px;
+}
+
+
+/* Price and Action Buttons */
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+    margin-bottom: 20px;
+}
+
+.product-footer .price {
+    font-size: 23px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+
+/* Edit and Delete Buttons */
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.product-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.edit-btn:hover {
+    background: #bfdbfe;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+
+/* Add to Cart Button */
+.product-body .add-cart-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px;
+    background: #eef0ff;
+    color: #5148e5;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.product-body .add-cart-btn:hover {
+    background: #4338ca;
+    color: white;
+}
+
+
+
+/* =========================
+   CART OVERLAY
+========================= */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1999;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cart-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   CART DRAWER
+========================= */
+
+.cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 560px;
+    max-width: 100%;
+    height: 100vh;
+
+    background: white;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 12px 0 0 12px;
+
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.cart.open {
+    transform: translateX(0);
+}
+
+
+/* =========================
+   CART HEADER
+========================= */
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.cart-header h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.cart-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.cart-close-btn {
+    background: none;
+    font-size: 30px;
+    color: #64748b;
+}
+
+
+/* =========================
+   CART ITEMS
+========================= */
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+    margin-bottom: 15px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.cart-item-info p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+
+/* Quantity Buttons */
+
+.quantity {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.quantity button {
+    background: white;
+    padding: 7px 12px;
+}
+
+.quantity span {
+    padding: 7px 12px;
+    border-left: 1px solid #d1d5db;
+    border-right: 1px solid #d1d5db;
+}
+
+
+/* Remove Button */
+
+.remove-btn {
+    background: none;
+    color: #e11d48;
+    padding: 8px;
+}
+
+
+/* =========================
+   CART FOOTER
+========================= */
+
+.cart-footer {
+    padding: 25px;
+    border-top: 1px solid #e5e7eb;
+    background: white;
+}
+
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.discount {
+    color: #059669;
+}
+
+.cart-row.total {
+    font-size: 20px;
+    font-weight: 700;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/* =========================
+   CART FOOTER BUTTONS
+========================= */
+
+.cart-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.clear-btn {
+    background: white;
+    color: #334155;
+    border: 1px solid #d1d5db;
+    padding: 14px 22px;
+}
+
+.checkout-btn {
+    flex: 1;
+    background: #5145e5;
+    color: white;
+    padding: 14px;
+}
+
+.checkout-btn:hover {
+    background: #4338ca;
+}
+
+
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Show Modal */
+
+.modal-overlay.show {
+    display: flex;
+}
+
+
+/* =========================
+   MODAL CONTAINER
+========================= */
+
+.modal {
+    width: 100%;
+    max-width: 640px;
+
+    background: white;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   MODAL HEADER
+========================= */
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 30px 20px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.modal-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* Close Button */
+
+.close-btn {
+    background: none;
+    border: none;
+
+    font-size: 30px;
+    font-weight: 300;
+
+    color: #64748b;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #1e293b;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+#productForm {
+    padding: 30px;
+}
+
+
+/* Two Column Layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+
+/* Form Groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* Labels */
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* Input Fields */
+
+.form-group input {
+    width: 100%;
+    height: 53px;
+
+    padding: 0 16px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 15px;
+
+    outline: none;
+
+    font-size: 16px;
+    color: #334155;
+
+    background: white;
+    transition: border-color 0.2s;
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder {
+    color: #a1a1aa;
+}
+
+
+/* Input Focus */
+
+.form-group input:focus {
+    border-color: #635bff;
+}
+
+
+/* =========================
+   MODAL BUTTONS
+========================= */
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+
+/* Cancel Button */
+
+.cancel-btn {
+    background: white;
+    color: #334155;
+
+    border: 1px solid #d1d5db;
+    border-radius: 15px;
+
+    padding: 14px 22px;
+    font-size: 16px;
+}
+
+.cancel-btn:hover {
+    background: #f8fafc;
+}
+
+
+/* Create / Update Button */
+
+.save-btn {
+    background: #5145e5;
+    color: white;
+
+    border: none;
+    border-radius: 15px;
+
+    padding: 14px 25px;
+    font-size: 16px;
+}
+
+.save-btn:hover {
+    background: #4338ca;
+}
+
+/* 
+
+    Confirm Delete Overlay
+
+*/
+
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2000;
+}
+
+.confirm-overlay.show {
+    display: flex;
+}
+
+.confirm-modal {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.confirm-modal h2 {
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+.confirm-modal p {
+    color: #6b7280;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.confirm-actions button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#cancelDelete {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+#confirmDelete {
+    background: #dc2626;
+    color: white;
+}
+
+
+
+/* =========================
+   8. FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    color: #64748b;
+    font-size: 13px;
+}
+
+footer p {
+    margin-bottom: 5px;
+}

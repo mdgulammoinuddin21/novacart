@@ -1,0 +1,442 @@
+const API_BASE_URL = "https://dummyjson.com/product";
+
+let products = [];
+
+const categories = new Set();
+let totalPrice = 0;
+let isEditMode = false;
+
+/*
+
+product html should be like this
+
+<article class="product" data-id="0">
+
+    <div class="product-image">
+        <img src="https://placehold.co/400x300" alt="Headphones">
+
+        <!-- Category -->
+        <span class="category-badge">Beauty</span>
+
+        <!-- Rating -->
+        <span class="rating-badge">⭐ 2.6</span>
+    </div>
+
+    <div class="product-body">
+
+        <!-- Brand -->
+        <p class="product-brand">SonicPro</p>
+
+        <!-- Title -->
+        <h3>Wireless Headphones</h3>
+
+        <!-- Price and Actions -->
+        <div class="product-footer">
+
+            <p class="price">$149.99</p>
+
+            <div class="product-actions">
+                <button class="edit-btn" title="Edit Product">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                    </svg>
+                </button>
+
+                <button class="delete-btn" title="Delete Product">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 6h18"/>
+                        <path d="M8 6V4h8v2"/>
+                        <path d="m19 6-1 14H6L5 6"/>
+                        <path d="M10 11v5"/>
+                        <path d="M14 11v5"/>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Add to Cart -->
+        <button class="add-cart-btn">Add to Cart</button>
+
+    </div>
+
+</article>
+*/
+
+const dom = {
+    visibleProducts: document.querySelector("#visible-products"),
+    categories: document.querySelector("#categories"),
+    avgPrice: document.querySelector("#avg-price"),
+    cartSubTotal: document.querySelector("#cart-subtotal"),
+
+    refreshBtn: document.querySelector("#refreshBtn"),
+
+    modalOverlay: document.querySelector(".modal-overlay"),
+    addProductBtn: document.querySelector("#add-product-btn"),
+    closeBtn: document.querySelector(".close-btn"),
+
+    cartBtn: document.querySelector("#cart-btn"),
+    cartOverlay: document.querySelector(".cart-overlay"),
+    cartDrawer: document.querySelector("#cartDrawer"),
+    cartCloseBtn: document.querySelector("#closeCart"),
+
+    productGrid: document.querySelector(".product-grid"),
+    product: document.querySelector(".product"),
+    productImage: document.querySelector(".product-image"),
+    productBody: document.querySelector(".product-body"),
+    addProdBtn: document.querySelector(".product button"),
+
+    editProdBtn: document.querySelector(".edit-btn"),
+    deleteProdBtn: document.querySelector(".delete-btn"),
+
+    modalTitle: document.querySelector("#modalTitle"),
+    modalDescription: document.querySelector("#modalDescription"),
+    productForm: document.querySelector("#productForm"),
+    productTitle: document.querySelector("#title"),
+    productPrice: document.querySelector("#price"),
+    productCategory: document.querySelector("#category"),
+    productBrand: document.querySelector("#brand"),
+    productRating: document.querySelector("#rating"),
+    productImage: document.querySelector("#image"),
+    productCancelBtn: document.querySelector(".cancel-btn"),
+    productSaveBtn: document.querySelector("#saveBtn"),
+
+    confirmOverlay: document.querySelector("#confirmOverlay"),
+    cancelDelete: document.querySelector("#cancelDelete"),
+    confirmDelete: document.querySelector("#confirmDelete")
+};
+
+async function fetchProducts() {
+    const response = await fetch(API_BASE_URL + "?limit=16", {
+        method:"GET",
+        headers: {
+            "Content-Type":"application/json"
+        }
+    });
+    const data = await response.json();
+    
+    for(const product of data.products) {
+        let {id, category, rating, brand, title, price, images} = product;
+        rating = Number(rating.toFixed(1));
+        
+        products.push({id, category, rating, brand, title, price, images});
+        //console.log(product);
+        
+    }
+    
+    //console.log(data);
+    renderProducts();
+    
+}
+
+function deleteProduct(id) {
+    products = products.filter((product) => product.id !== id);
+    
+    renderProducts();
+}
+
+function renderProducts() {
+    dom.productGrid.innerHTML = "";
+
+    for(const product of products) {
+        dom.productGrid.append(createProduct(product));
+        categories.add(product.category);
+        
+        totalPrice += product.price;
+    }
+
+    dom.visibleProducts.textContent = products.length;
+    dom.categories.textContent = categories.size;
+    dom.avgPrice.textContent = (totalPrice / products.length).toFixed(2);
+}
+
+
+
+
+function createSvgIcon(paths) {
+    const svg = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+    );
+
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+
+    paths.forEach(d => {
+        const path = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path"
+        );
+
+        path.setAttribute("d", d);
+        svg.append(path);
+    });
+
+    return svg;
+}
+
+
+function createProduct(product) {
+
+    // Product container
+    const productElem = document.createElement("article");
+    productElem.classList.add("product");
+
+    productElem.dataset.id = product.id;
+
+
+    // Product image section
+    const productImage = document.createElement("div");
+    productImage.classList.add("product-image");
+
+    const image = document.createElement("img");
+    image.src = product.images[0];
+    image.alt = product.title;
+
+    const category = document.createElement("span");
+    category.classList.add("category-badge");
+    category.textContent = product.category;
+
+    const rating = document.createElement("span");
+    rating.classList.add("rating-badge");
+    rating.textContent = "⭐ " + product.rating.toFixed(1);
+
+    productImage.append(image, category, rating);
+
+
+    // Product body
+    const productBody = document.createElement("div");
+    productBody.classList.add("product-body");
+
+    const brand = document.createElement("p");
+    brand.textContent = product.brand;
+
+    const title = document.createElement("h3");
+    title.textContent = product.title;
+
+
+    // Product footer
+    const productFooter = document.createElement("div");
+    productFooter.classList.add("product-footer");
+
+    const price = document.createElement("p");
+    price.textContent = "$" + product.price;
+
+
+    // Product actions
+    const productActions = document.createElement("div");
+    productActions.classList.add("product-actions");
+
+
+    // Edit button
+    const editBtn = document.createElement("button");
+    editBtn.classList.add("edit-btn");
+    editBtn.title = "Edit Product";
+
+    const editSvg = createSvgIcon([
+        "M12 20h9",
+        "M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"
+    ]);
+
+    editBtn.append(editSvg);
+
+
+    // Delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.title = "Delete Product";
+
+    const deleteSvg = createSvgIcon([
+        "M3 6h18",
+        "M8 6V4h8v2",
+        "m19 6-1 14H6L5 6",
+        "M10 11v5",
+        "M14 11v5"
+    ]);
+
+    deleteBtn.append(deleteSvg);
+
+
+    // Append edit and delete buttons
+    productActions.append(editBtn, deleteBtn);
+
+    productFooter.append(price, productActions);
+
+
+    // Add to cart button
+    const addBtn = document.createElement("button");
+    addBtn.classList.add("add-cart-btn");
+    addBtn.textContent = "Add to Cart";
+
+
+    // Append product body elements
+    productBody.append(
+        brand,
+        title,
+        productFooter,
+        addBtn
+    );
+
+
+    // Append everything to product container
+    productElem.append(productImage, productBody);
+
+    return productElem;
+}
+
+dom.refreshBtn.addEventListener("click", () => {
+    //renderProducts();
+
+    window.location.reload();
+});
+
+
+dom.addProductBtn.addEventListener("click", function() {
+    dom.modalTitle.textContent = "Add New Product";
+    dom.modalDescription.textContent = "Fill in the product details below";
+    dom.productSaveBtn.textContent = "Create Product";
+    isEditMode = false;
+    dom.modalOverlay.classList.add("show");
+});
+
+dom.closeBtn.addEventListener("click", function() {
+    dom.productForm.reset();
+    dom.modalOverlay.classList.remove("show");
+});
+
+let selectedProductId = null;
+
+function confirmDelete() {
+    if(selectedProductId == null)
+        return;
+
+    deleteProduct(selectedProductId);
+
+    dom.confirmOverlay.classList.remove("show");
+}
+
+function cancelDelete() {
+    selectedProductId = null;
+    dom.confirmOverlay.classList.remove("show");
+}
+
+dom.confirmDelete.addEventListener("click", confirmDelete);
+
+dom.cancelDelete.addEventListener("click", cancelDelete);
+
+
+//Event Deletgation
+dom.productGrid.addEventListener("click", (event) => {
+    if(event.target.closest(".edit-btn")) {
+        isEditMode = true;
+        dom.modalTitle.textContent = "Edit Product";
+        dom.modalDescription.textContent = "Update the product details below";
+        dom.productSaveBtn.textContent = "Update Product";
+
+        const productElem = event.target.closest(".product");
+        const id = Number(productElem.dataset.id);
+
+        const product = products.find(product => product.id === id);
+
+        //{id, category, rating, brand, title, price, images}
+        dom.productTitle.value = product.title;
+        dom.productCategory.value = product.category;
+        dom.productRating.value = product.rating;
+        dom.productBrand.value = product.brand;
+        dom.productPrice.value = product.price;
+        dom.productImage.value = product.images[0];
+
+        dom.productForm.dataset.editId = id;
+
+        dom.modalOverlay.classList.add("show");
+    }
+    else if(event.target.closest(".delete-btn")) {
+        const productElem = event.target.closest(".product");
+
+        const id = Number(productElem.dataset.id);
+
+        selectedProductId = id;
+        dom.confirmOverlay.classList.add('show');
+
+        
+
+    }
+});
+
+
+dom.productForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if(isEditMode) {
+        const id = Number(dom.productForm.dataset.editId);
+
+        const product = products.find(product => product.id === id);
+
+        product.category = dom.productCategory.value;
+        product.rating = Number(dom.productRating.value);
+        product.brand = dom.productBrand.value;
+        product.title = dom.productTitle.value;
+        product.price = Number(dom.productPrice.value);
+        product.images = [dom.productImage.value];
+    }
+    else {
+        //{id, category, rating, brand, title, price, images}
+        const id = Date.now();
+        const category = dom.productCategory.value;
+        const rating = Number(dom.productRating.value);
+        const brand = dom.productBrand.value;
+        const title = dom.productTitle.value;
+        const price = Number(dom.productPrice.value);
+        const images = [dom.productImage.value];
+
+        const product = {id, category, rating, brand, title, price, images};
+
+        products.unshift(product);
+        const productElem = createProduct(product);
+
+        dom.productGrid.prepend(productElem);
+        categories.add(product.category);
+
+        totalPrice += price;
+
+        dom.visibleProducts.textContent = products.length;
+        dom.categories.textContent = categories.size;
+        dom.avgPrice.textContent = (totalPrice / products.length).toFixed(2);
+
+    }
+    dom.productForm.reset();
+
+    dom.modalOverlay.classList.remove("show");
+    renderProducts();
+});
+
+dom.productCancelBtn.addEventListener("click", () => {
+    dom.productForm.reset();
+    dom.modalOverlay.classList.remove("show");
+});
+
+dom.cartBtn.addEventListener("click", () => {
+    dom.cartOverlay.classList.add("show");
+    dom.cartDrawer.classList.add("open");
+});
+
+dom.cartCloseBtn.addEventListener("click", () => {
+    dom.cartOverlay.classList.remove("show");
+    dom.cartDrawer.classList.remove("open");
+});
+
+fetchProducts();
