@@ -440,6 +440,31 @@ select:focus {
     color: #64748b;
 }
 
+/* Empty Cart */
+.empty-cart {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-cart-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.empty-cart h3 {
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.empty-cart p {
+    color: #94a3b8;
+}
+
 
 /* =========================
    CART ITEMS
@@ -870,6 +895,68 @@ select:focus {
     background: #dc2626;
     color: white;
 }
+
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: #033a11;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    animation: slideIn 0.3s ease;
+}
+
+.toast.hide {
+    animation: slideOut 0.3s ease forwards;
+}
+
+.toast.success {
+    background: #16a34a;
+}
+
+.toast.warning {
+    background: #ea580c;
+}
+
+.toast.info {
+    background: #2563eb;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
 
 
 

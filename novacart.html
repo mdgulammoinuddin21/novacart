@@ -17,8 +17,8 @@
         </div>
 
         <nav>
-            <button id="add-product-btn">+ Add Product</button>
-            <button id="cart-btn">🛒 Cart <span>0</span></button>
+            <button id="addProductBtn">+ Add Product</button>
+            <button id="cartBtn">🛒 Cart <span>0</span></button>
         </nav>
     </header>
 
@@ -85,10 +85,18 @@
                 </button>
             </div>
 
+            <!-- Empty Cart Message -->
+            <div class="empty-cart" id="emptyCart">
+                <div class="empty-cart-icon">🛒</div>
+
+                <h3>Your cart is empty</h3>
+
+                <p>Click "Add to Cart" on any product to get started.</p>
+            </div>
+
             <!-- Cart Items -->
             <div class="cart-items">
-
-                <div class="cart-item">
+                <!-- <div class="cart-item" data-id="0">
                     <img src="https://placehold.co/100x100" alt="Product">
 
                     <div class="cart-item-info">
@@ -96,31 +104,15 @@
                         <p>$79.99 each</p>
 
                         <div class="quantity">
-                            <button>-</button>
+                            <button class="dec-btn">-</button>
                             <span>1</span>
-                            <button>+</button>
+                            <button class="inc-btn">+</button>
                         </div>
                     </div>
 
                     <button class="remove-btn">Remove</button>
-                </div>
+                </div> -->
 
-                <div class="cart-item">
-                    <img src="https://placehold.co/100x100" alt="Product">
-
-                    <div class="cart-item-info">
-                        <h3>Eyeshadow Palette</h3>
-                        <p>$19.99 each</p>
-
-                        <div class="quantity">
-                            <button>-</button>
-                            <span>1</span>
-                            <button>+</button>
-                        </div>
-                    </div>
-
-                    <button class="remove-btn">Remove</button>
-                </div>
 
             </div>
 
@@ -236,6 +228,14 @@
                     <button id="confirmDelete">Delete</button>
                 </div>
             </div>
+        </div>
+
+        <div class="toast-container" id="toastContainer">
+            <!-- <div class="toast">
+                <span>✓</span>
+                Product added to cart successfully!
+            </div> -->
+            
         </div>
 
 

@@ -1,11 +1,13 @@
-const obj = {
-    id:1,
-    name:"Moin"    
-};
+function calculateTotal(price, quantity) {
+    const subtotal = price * quantity;
 
-const {id, ...obj2} = obj;
+    const tax = subtotal * 0.18;
 
-// console.log(obj2);
-console.log(typeof Date.now());
+    const total = subtotal + tax;
 
+    return total;
+}
 
+const result = calculateTotal(100, 5);
+
+console.log("Final Total:", result);
