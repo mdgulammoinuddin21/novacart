@@ -102,6 +102,9 @@ const dom = {
     avgPrice: document.querySelector("#avg-price"),
     cartSubTotal: document.querySelector("#cart-subtotal"),
 
+    searchInput: document.querySelector(".toolbar input"),
+    categoryFilter: document.querySelector("#categoryFilter"),
+    sortFilter: document.querySelector("#sortFilter"),
     refreshBtn: document.querySelector("#refreshBtn"),
 
     modalOverlay: document.querySelector(".modal-overlay"),
@@ -154,7 +157,7 @@ const dom = {
 };
 
 async function fetchProducts() {
-    const response = await fetch(API_BASE_URL + "?limit=16", {
+    const response = await fetch(API_BASE_URL + "?limit=200", {
         method:"GET",
         headers: {
             "Content-Type":"application/json"
@@ -176,27 +179,113 @@ async function fetchProducts() {
     
 }
 
+//search functionality
+dom.searchInput.addEventListener("input", () => {
+
+    debouncedFunction();
+    
+});
+
+dom.categoryFilter.addEventListener("change", () => {
+    filterProducts();
+});
+
+dom.sortFilter.addEventListener("change", () => {
+    filterProducts();
+});
+
+function debounce(fn, delay) {
+    let timerId;
+
+    return function(...args) {
+        let context = this;
+        clearTimeout(timerId);
+
+        timerId = setTimeout(() => {
+            fn.apply(context, args);
+        }, delay);
+    };
+}
+
+const debouncedFunction = debounce(filterProducts, 300);
+
+function filterProducts() {
+    const searchText = dom.searchInput.value.toLowerCase().trim();
+    const selectedCategory = dom.categoryFilter.value;
+    const selectedSort = dom.sortFilter.value;
+
+    const filteredProducts = products.filter((product) => {
+        const matchesSearch = (
+            product.title?.toLowerCase().includes(searchText) ||
+            product.brand?.toLowerCase().includes(searchText) ||
+            product.category?.toLowerCase().includes(searchText)
+        );
+
+        const matchesCategory = (
+            selectedCategory === "All" ||
+            product.category?.toLowerCase() === selectedCategory.toLowerCase()
+        );
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if(selectedSort === "low-high") {
+        filteredProducts.sort((a, b) => a.price - b.price);
+    }
+    else if(selectedSort === "high-low") {
+        filteredProducts.sort((a, b) => b.price - a.price);
+    }
+
+    renderProducts(filteredProducts);
+}
+
 function deleteProduct(id) {
     products = products.filter((product) => product.id !== id);
     
     renderProducts();
 }
 
-function renderProducts() {
+function addCategories() {
+    const selectedCategory = dom.categoryFilter.value;
+
+    dom.categoryFilter.innerHTML = "";
+
+    for (const category of categories) {
+        dom.categoryFilter.append(createCategoryItem(category));
+    }
+    
+    const categoryExists = [...dom.categoryFilter.options].some(
+        option => option.value === selectedCategory
+    );
+    
+    dom.categoryFilter.value = categoryExists
+    ? selectedCategory
+    : "All";
+}
+
+function renderProducts(productList = products) {
     dom.productGrid.innerHTML = "";
+    categories.clear();
+    categories.add("All");
 
     for(const product of products) {
-        dom.productGrid.append(createProduct(product));
         categories.add(product.category);
+    }
+    
+    for(const product of productList) {
+        dom.productGrid.append(createProduct(product));
         
         totalPrice += product.price;
     }
 
-    dom.visibleProducts.textContent = products.length;
+    addCategories();
+
+    dom.visibleProducts.textContent = productList.length;
     dom.categories.textContent = categories.size;
-    dom.avgPrice.textContent = (totalPrice / products.length).toFixed(2);
+    dom.avgPrice.textContent = (totalPrice / productList.length).toFixed(2);
 
     dom.cartQuantity.textContent = cart.length;
+    dom.cartSubTotal.textContent = "$" + cartTotal.toFixed(2);
 }
 
 function renderCart() {
@@ -249,6 +338,18 @@ function createSvgIcon(paths) {
     });
 
     return svg;
+}
+
+function createCategoryItem(category) {
+    const categoryOption = document.createElement("option");
+    categoryOption.value = category;
+    categoryOption.textContent = category;
+
+    if(category === "All") {
+        categoryOption.textContent = `All Categories (${categories.size - 1})`;
+    }
+
+    return categoryOption;
 }
 
 function createCartItem({id, quantity}) {
@@ -430,8 +531,12 @@ dom.addProductBtn.addEventListener("click", function() {
 
 dom.closeBtn.addEventListener("click", function() {
     dom.productForm.reset();
-    dom.modalOverlay.classList.remove("show");
+    closeModalOverlay();
 });
+
+function closeModalOverlay() {
+    dom.modalOverlay.classList.remove("show");
+}
 
 let selectedProductId = null;
 
@@ -514,6 +619,11 @@ dom.cartItems.addEventListener("click", (event) => {
         cart.splice(index, 1);
 
         cartItem.remove();
+
+        if(cart.length === 0) {
+            dom.emptyCart.style.display = "flex";
+            dom.cartItems.style.display = "none";
+        }
     }
 });
 
@@ -534,6 +644,8 @@ function updateCart() {
     dom.cartTotal.textContent = "$" + cartTotal.toFixed(2);
     dom.cartDiscountAmount.textContent = "-$" + discountAmount.toFixed(2);
     dom.cartDiscountedTotal.textContent = "$" + (cartTotal - discountAmount).toFixed(2);
+
+    dom.cartSubTotal.textContent = "$" + cartTotal.toFixed(2);
 }
 
 dom.clearCartBtn.addEventListener("click", () => {
@@ -547,12 +659,27 @@ dom.checkOutBtn.addEventListener("click", () => {
     else {
         showToast(`Order Placed Successfully) (${dom.cartDiscountedTotal.textContent})`, "success");
         clearCart();
-        dom.cartOverlay.classList.remove("show");
-        dom.cartDrawer.classList.remove("open");
+        closeCart();
     }
-
+    
     
 });
+
+dom.cartOverlay.addEventListener("click", () => {
+    closeCart();
+});
+
+document.addEventListener("keydown", (event) => {
+    if(event.key === "Escape") {
+        closeCart();
+        closeModalOverlay();
+    }
+});
+
+function closeCart() {
+    dom.cartOverlay.classList.remove("show");
+    dom.cartDrawer.classList.remove("open");
+}
 
 function showToast(message, type = "success") {
 
@@ -705,8 +832,7 @@ dom.cartBtn.addEventListener("click", () => {
 });
 
 dom.cartCloseBtn.addEventListener("click", () => {
-    dom.cartOverlay.classList.remove("show");
-    dom.cartDrawer.classList.remove("open");
+    closeCart();
 });
 
 fetchProducts();

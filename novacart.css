@@ -207,14 +207,20 @@ select:focus {
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     margin-bottom: 30px;
+    align-items: stretch;
 }
 
 /* Product Card */
 .product {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
     background: white;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     overflow: hidden;
+
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -229,6 +235,7 @@ select:focus {
     position: relative;
     width: 100%;
     height: 220px;
+    flex-shrink: 0;
 }
 
 .product-image img {
@@ -243,10 +250,13 @@ select:focus {
     position: absolute;
     top: 12px;
     left: 12px;
+
     background: white;
     color: #334155;
+
     padding: 7px 14px;
     border-radius: 20px;
+
     font-size: 13px;
     font-weight: 600;
 }
@@ -257,12 +267,16 @@ select:focus {
     position: absolute;
     top: 12px;
     right: 12px;
+
     background: #fffaf0;
     color: #a16207;
+
     padding: 7px 12px;
     border-radius: 20px;
+
     font-size: 12px;
     font-weight: 700;
+
     border: 1px solid #fde68a;
 }
 
@@ -270,17 +284,26 @@ select:focus {
 /* Product Body */
 .product-body {
     padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .product-brand {
     color: #635bff !important;
     font-size: 13px;
     font-weight: 700;
+
+    margin-bottom: 8px;
 }
 
 .product-body h3 {
     font-size: 17px;
-    margin: 10px 0 25px;
+    margin: 0 0 25px;
+
+    /* Consistent title area */
+    min-height: 48px;
 }
 
 
@@ -292,6 +315,7 @@ select:focus {
 
     border-top: 1px solid #e5e7eb;
     padding-top: 20px;
+    margin-top: auto;
     margin-bottom: 20px;
 }
 
@@ -313,6 +337,7 @@ select:focus {
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 9px;
     border: none;
     border-radius: 6px;
@@ -341,10 +366,12 @@ select:focus {
 /* Add to Cart Button */
 .product-body .add-cart-btn {
     width: 100%;
-    margin: 0;
+    margin-top: auto;
     padding: 14px;
+
     background: #eef0ff;
     color: #5148e5;
+
     border-radius: 12px;
     font-size: 16px;
 }
