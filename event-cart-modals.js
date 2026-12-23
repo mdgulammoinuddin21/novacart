@@ -249,11 +249,11 @@ dom.productGrid.addEventListener("click", (event) => {
         renderCart();
 
         cartQuantity++;
+        //console.log("add to cart");
+        
         dom.cartQuantity.textContent = cartQuantity;
 
         showToast(`Added "${product.title}" to cart`, "success");
-
-        console.log("clicked");
 
     }
 });

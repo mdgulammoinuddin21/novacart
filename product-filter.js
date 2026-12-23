@@ -83,6 +83,29 @@ function addCategories() {
     : "All";
 }
 
+
+function renderCart() {
+
+    if(cart.length === 0) {
+        dom.emptyCart.style.display = "flex";
+        dom.cartItems.style.display = "none";
+    } else {
+
+        dom.emptyCart.style.display = "none";
+        dom.cartItems.style.display = "block";
+
+        dom.cartItems.innerHTML = "";
+        cartItems = [];
+
+        for(const cartProduct of cart) {
+            cartItems.push(createCartItem(cartProduct));
+        }
+
+        dom.cartItems.append(...cartItems);
+    }
+}
+
+
 function renderProducts(productList = products) {
     dom.productGrid.innerHTML = "";
     categories.clear();

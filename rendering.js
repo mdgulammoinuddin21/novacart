@@ -41,7 +41,7 @@ function createCategoryItem(category) {
 
 function createCartItem({id, quantity}) {
     const product = products.find(p => p.id === id);
-    console.log("inside create cart item function");
+    //console.log("inside create cart item function");
 
     if(!product)
         return;
